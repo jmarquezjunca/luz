@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0a1130">
+<link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-title" content="Luz">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" type="image/png" href="icon.png">
@@ -72,8 +75,10 @@ button#hoy:active,button#man:active{opacity:.8}
 .cards{gap:6px;margin-bottom:8px}
 .c{padding:6px 8px;border-radius:10px}.c small{font-size:11px}.c b{font-size:16px;margin-top:0}.c i{font-size:10px}
 .tbl{border-radius:10px}
-.r{min-height:24px;padding:0 10px;font-size:13px;grid-template-columns:72px minmax(0,1fr) minmax(0,1fr) 56px}
-.r.h span:nth-child(n){text-align:center}
+.r{min-height:24px;padding:0 10px;font-size:13px;grid-template-columns:84px minmax(0,1fr) minmax(0,1fr) 56px}
+.r span:nth-child(n),.r.h span:nth-child(n){text-align:center}
+.hr{justify-self:center;position:relative}
+.r.now .hr::after{position:absolute;left:100%;margin-left:3px;white-space:nowrap}
 .r.h{min-height:32px;font-size:11px}
 .hr{font-size:12.5px;gap:6px}.d{width:8px;height:8px}
 </style>
@@ -163,6 +168,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 function num(id,k){$(id).oninput=function(){var v=parseFloat(this.value);if(v>=0&&v<100){S.cfg[k]=v;save();render()}}}
 num('cd','d');num('ci','iee');num('cv','iva');
 render();update();
+if('serviceWorker' in navigator){window.addEventListener('load',function(){try{navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}})}
 </script>
 </body>
 </html>
